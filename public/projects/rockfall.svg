@@ -1,0 +1,75 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:rgb(139,92,246);stop-opacity:1" />
+      <stop offset="50%" style="stop-color:rgb(236,72,153);stop-opacity:1" />
+      <stop offset="100%" style="stop-color:rgb(139,92,246);stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="#0f0f23"/>
+  
+  <!-- Gradient overlay -->
+  <rect width="800" height="600" fill="url(#grad3)" opacity="0.1"/>
+  
+  <!-- Main illustration -->
+  <g transform="translate(400, 300)">
+    <!-- Mountain -->
+    <path d="M -250,150 L -100,-100 L 50,150 Z" fill="#1a1a2e" stroke="url(#grad3)" stroke-width="3"/>
+    <path d="M 0,150 L 150,-80 L 300,150 Z" fill="#1a1a2e" stroke="url(#grad3)" stroke-width="3"/>
+    
+    <!-- Rocks falling -->
+    <g opacity="0.8">
+      <circle cx="-50" cy="-50" r="15" fill="url(#grad3)">
+        <animateTransform attributeName="transform" type="translate" values="0,0; 20,80; 40,160" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1; 0.5; 0" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="20" cy="-30" r="12" fill="url(#grad3)">
+        <animateTransform attributeName="transform" type="translate" values="0,0; 15,60; 30,120" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1; 0.5; 0" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="80" cy="-60" r="18" fill="url(#grad3)">
+        <animateTransform attributeName="transform" type="translate" values="0,0; 25,90; 50,180" dur="2s" begin="1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1; 0.5; 0" dur="2s" begin="1s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    
+    <!-- Camera/Sensor -->
+    <g transform="translate(-180, 50)">
+      <rect x="-25" y="-15" width="50" height="30" rx="4" fill="#1a1a2e" stroke="url(#grad3)" stroke-width="2"/>
+      <circle cx="0" cy="0" r="10" fill="url(#grad3)" opacity="0.6"/>
+      <circle cx="0" cy="0" r="5" fill="url(#grad3)"/>
+      <!-- Scanning lines -->
+      <line x1="25" y1="0" x2="80" y2="-40" stroke="url(#grad3)" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+      <line x1="25" y1="0" x2="80" y2="0" stroke="url(#grad3)" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+      <line x1="25" y1="0" x2="80" y2="40" stroke="url(#grad3)" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+    </g>
+    
+    <!-- Alert icon -->
+    <g transform="translate(180, -100)">
+      <circle cx="0" cy="0" r="30" fill="none" stroke="url(#grad3)" stroke-width="3">
+        <animate attributeName="r" values="30; 35; 30" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1; 0.5; 1" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M 0,-15 L 0,5 M 0,12 L 0,15" stroke="url(#grad3)" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    
+    <!-- Neural network visualization -->
+    <g transform="translate(180, 50)" opacity="0.4">
+      <circle cx="-20" cy="-20" r="4" fill="url(#grad3)"/>
+      <circle cx="0" cy="-20" r="4" fill="url(#grad3)"/>
+      <circle cx="20" cy="-20" r="4" fill="url(#grad3)"/>
+      <circle cx="-10" cy="0" r="4" fill="url(#grad3)"/>
+      <circle cx="10" cy="0" r="4" fill="url(#grad3)"/>
+      <circle cx="0" cy="20" r="4" fill="url(#grad3)"/>
+      <line x1="-20" y1="-20" x2="0" y2="20" stroke="url(#grad3)" stroke-width="1"/>
+      <line x1="0" y1="-20" x2="0" y2="20" stroke="url(#grad3)" stroke-width="1"/>
+      <line x1="20" y1="-20" x2="0" y2="20" stroke="url(#grad3)" stroke-width="1"/>
+    </g>
+  </g>
+  
+  <!-- Title -->
+  <text x="400" y="550" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="url(#grad3)" text-anchor="middle">Rockfall Detection</text>
+  <text x="400" y="580" font-family="Arial, sans-serif" font-size="16" fill="#8b5cf6" text-anchor="middle">AI/ML Safety System</text>
+</svg>

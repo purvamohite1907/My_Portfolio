@@ -1,15 +1,46 @@
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, ArrowDown } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowDown, Sparkles } from 'lucide-react';
 import TypingEffect from './TypingEffect';
 import profileImg from '@/assets/profile.jpeg';
+import { personalInfo } from '@/config/personalInfo';
 
 const Hero = () => {
+  const socialLinks = [
+    { icon: Github, href: personalInfo.social.github, label: 'GitHub', color: 'hover:text-primary' },
+    { icon: Linkedin, href: personalInfo.social.linkedin, label: 'LinkedIn', color: 'hover:text-accent' },
+    { icon: Mail, href: `mailto:${personalInfo.contact.email}`, label: 'Email', color: 'hover:text-primary' },
+  ];
+
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center section-padding overflow-hidden">
-      {/* Gradient blobs */}
-      <div className="absolute top-1/4 -left-32 w-72 h-72 bg-primary/20 rounded-full blur-[120px] animate-blob" />
-      <div className="absolute bottom-1/4 -right-32 w-72 h-72 bg-accent/20 rounded-full blur-[120px] animate-blob-delay" />
-      <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-primary/10 rounded-full blur-[150px] animate-blob-delay-2" />
+      {/* Enhanced gradient blobs */}
+      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/30 dark:bg-primary/20 rounded-full blur-[120px] animate-blob" />
+      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-accent/30 dark:bg-accent/20 rounded-full blur-[120px] animate-blob-delay" />
+      <div className="absolute top-1/2 left-1/2 w-[500px] h-[500px] bg-primary/20 dark:bg-primary/10 rounded-full blur-[150px] animate-blob-delay-2" />
+      
+      {/* Floating particles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {[...Array(20)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-1 h-1 bg-primary/40 rounded-full"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+            animate={{
+              y: [0, -30, 0],
+              opacity: [0.2, 0.8, 0.2],
+              scale: [1, 1.5, 1],
+            }}
+            transition={{
+              duration: 3 + Math.random() * 2,
+              repeat: Infinity,
+              delay: Math.random() * 2,
+            }}
+          />
+        ))}
+      </div>
 
       <div className="relative z-10 text-center max-w-4xl mx-auto">
         <motion.div
@@ -17,20 +48,39 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          {/* Profile Picture */}
+          {/* Profile Picture with enhanced animation */}
           <motion.div
-            className="mb-8"
+            className="mb-8 relative"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, duration: 0.6 }}
           >
-            <div className="w-36 h-36 md:w-44 md:h-44 mx-auto rounded-full overflow-hidden gradient-border glow-violet">
+            <motion.div
+              className="absolute inset-0 rounded-full bg-gradient-to-r from-primary to-accent opacity-75 blur-2xl"
+              animate={{
+                scale: [1, 1.2, 1],
+                opacity: [0.5, 0.8, 0.5],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+            <div className="relative w-36 h-36 md:w-44 md:h-44 mx-auto rounded-full overflow-hidden gradient-border glow-violet ring-4 ring-primary/20 dark:ring-primary/10">
               <img
                 src={profileImg}
                 alt="Purva Mohite"
                 className="w-full h-full object-cover object-top"
               />
             </div>
+            <motion.div
+              className="absolute -top-2 -right-2 bg-gradient-to-r from-primary to-accent p-2 rounded-full"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            >
+              <Sparkles className="w-5 h-5 text-white" />
+            </motion.div>
           </motion.div>
 
           <motion.p
@@ -44,7 +94,7 @@ const Hero = () => {
 
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-foreground">
             Hi, I'm{' '}
-            <span className="gradient-text">Purva</span> 👋
+            <span className="gradient-text">{personalInfo.name.split(' ')[0]}</span> 👋
           </h1>
 
           <div className="text-2xl md:text-4xl lg:text-5xl mb-8 min-h-[3rem] md:min-h-[4rem]">
@@ -57,53 +107,69 @@ const Hero = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
           >
-            Passionate about building intelligent systems and scalable web applications.
-            Turning complex problems into elegant solutions.
+            {personalInfo.tagline}
           </motion.p>
 
-          {/* CTA Buttons */}
+          {/* Enhanced CTA Buttons */}
           <motion.div
             className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
           >
-            <a
-              href="#contact"
-              className="px-8 py-3.5 rounded-lg bg-gradient-to-r from-primary to-accent text-primary-foreground font-semibold hover:opacity-90 transition-all duration-300 hover:shadow-[0_0_30px_-5px_hsl(263_70%_58%_/_0.5)]"
+            <motion.a
+              href="#resume"
+              className="group relative px-8 py-3.5 rounded-xl bg-gradient-to-r from-primary to-accent text-primary-foreground font-semibold overflow-hidden"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
-              View Resume
-            </a>
-            <a
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-r from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity"
+                initial={false}
+              />
+              <span className="relative z-10 flex items-center justify-center gap-2">
+                View Resume
+                <motion.span
+                  animate={{ x: [0, 5, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                >
+                  →
+                </motion.span>
+              </span>
+            </motion.a>
+            <motion.a
               href="#projects"
-              className="px-8 py-3.5 rounded-lg glass border-border/50 text-foreground font-semibold hover:border-primary/50 transition-all duration-300"
+              className="px-8 py-3.5 rounded-xl glass border-2 border-border/50 dark:border-border/30 text-foreground font-semibold hover:border-primary/50 transition-all duration-300 backdrop-blur-xl"
+              whileHover={{ scale: 1.05, borderColor: "hsl(var(--primary) / 0.5)" }}
+              whileTap={{ scale: 0.95 }}
             >
-              Download Resume
-            </a>
+              View Projects
+            </motion.a>
           </motion.div>
 
-          {/* Social Icons */}
+          {/* Enhanced Social Icons */}
           <motion.div
             className="flex gap-5 justify-center"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1 }}
           >
-            {[
-              { icon: Github, href: 'https://github.com/', label: 'GitHub' },
-              { icon: Linkedin, href: 'https://linkedin.com/', label: 'LinkedIn' },
-              { icon: Mail, href: 'mailto:purva@example.com', label: 'Email' },
-            ].map(({ icon: Icon, href, label }) => (
-              <a
+            {socialLinks.map(({ icon: Icon, href, label, color }, i) => (
+              <motion.a
                 key={label}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-full glass text-muted-foreground hover:text-primary hover:border-primary/50 transition-all duration-300 hover:glow-violet"
+                className={`p-3 rounded-xl glass border border-border/30 text-muted-foreground ${color} hover:border-primary/50 transition-all duration-300 backdrop-blur-xl`}
                 aria-label={label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1 + i * 0.1 }}
+                whileHover={{ scale: 1.1, y: -5 }}
+                whileTap={{ scale: 0.95 }}
               >
                 <Icon size={22} />
-              </a>
+              </motion.a>
             ))}
           </motion.div>
         </motion.div>
