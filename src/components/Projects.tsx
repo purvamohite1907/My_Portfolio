@@ -2,39 +2,18 @@ import ScrollReveal from './ScrollReveal';
 import { motion } from 'framer-motion';
 import { ExternalLink, Github, FolderGit2 } from 'lucide-react';
 import SectionIcon from './SectionIcon';
+import { personalInfo } from '@/config/personalInfo';
 
-const projects = [
-  {
-    title: 'RoomBridge',
-    subtitle: 'AI-based Roommate Matching Platform',
-    description: 'A smart platform that uses AI to match compatible roommates based on preferences, habits, and lifestyle using Gemini AI for intelligent matching.',
-    tech: ['React 18', 'TypeScript', 'Firebase', 'Gemini AI'],
-    github: 'https://github.com/',
-    live: '#',
-    gradient: 'from-primary to-accent',
-    image: '/projects/roombridge.svg',
-  },
-  {
-    title: 'Real Estate Management',
-    subtitle: 'Property Management System',
-    description: 'A comprehensive real estate management platform with property listings, user authentication, and admin dashboard for managing property data.',
-    tech: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
-    github: 'https://github.com/',
-    live: '#',
-    gradient: 'from-accent to-primary',
-    image: '/projects/realestate.svg',
-  },
-  {
-    title: 'Rockfall Detection',
-    subtitle: 'AI/ML Safety System',
-    description: 'An intelligent system that detects and predicts rockfall events using machine learning algorithms and real-time sensor data analysis.',
-    tech: ['Python', 'TensorFlow', 'OpenCV', 'Flask'],
-    github: 'https://github.com/',
-    live: '#',
-    gradient: 'from-primary via-accent to-primary',
-    image: '/projects/rockfall.svg',
-  },
-];
+const projects = personalInfo.projects.map((project, index) => ({
+  title: project.name,
+  subtitle: project.subtitle,
+  description: project.description,
+  tech: project.technologies,
+  github: project.github,
+  live: project.live,
+  gradient: index === 0 ? 'from-primary to-accent' : index === 1 ? 'from-accent to-primary' : 'from-primary via-accent to-primary',
+  image: project.image,
+}));
 
 const Projects = () => {
   return (

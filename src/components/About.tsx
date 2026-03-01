@@ -40,37 +40,54 @@ const About = () => {
             <motion.div
               className="relative"
               whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.3 }}
             >
-              <div className="relative glass p-8 backdrop-blur-xl border-2 border-border/30 dark:border-border/20 rounded-2xl overflow-hidden group">
+              <div className="relative glass p-6 backdrop-blur-xl border-2 border-border/30 dark:border-border/20 rounded-2xl overflow-hidden group">
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 />
-                <div className="relative aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-primary/20 to-accent/20 dark:from-primary/10 dark:to-accent/10">
-                  {/* Decorative code-like pattern */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center space-y-4 p-8">
-                      <motion.div
-                        animate={{ opacity: [0.3, 0.7, 0.3] }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                        className="space-y-2"
-                      >
-                        <div className="h-2 bg-primary/40 rounded w-3/4 mx-auto" />
-                        <div className="h-2 bg-accent/40 rounded w-1/2 mx-auto" />
-                        <div className="h-2 bg-primary/40 rounded w-2/3 mx-auto" />
-                      </motion.div>
-                      <div className="text-6xl">💻</div>
-                      <motion.div
-                        animate={{ opacity: [0.3, 0.7, 0.3] }}
-                        transition={{ duration: 2, repeat: Infinity, delay: 1 }}
-                        className="space-y-2"
-                      >
-                        <div className="h-2 bg-accent/40 rounded w-2/3 mx-auto" />
-                        <div className="h-2 bg-primary/40 rounded w-1/2 mx-auto" />
-                        <div className="h-2 bg-accent/40 rounded w-3/4 mx-auto" />
-                      </motion.div>
-                    </div>
-                  </div>
+                <div className="relative rounded-xl overflow-hidden">
+                  <motion.img
+                    src="/girl with laptop.jpg"
+                    alt="Girl working on laptop"
+                    className="w-full h-auto object-cover rounded-lg"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                  />
+                  {/* Gradient overlay for better text visibility */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-card/20 to-transparent pointer-events-none" />
                 </div>
+                
+                {/* Floating badges */}
+                <motion.div
+                  className="absolute top-8 right-8 px-4 py-2 rounded-full glass border border-border/30 dark:border-border/20 backdrop-blur-xl shadow-lg"
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.4 }}
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 3, repeat: Infinity }}
+                >
+                  <span className="text-sm font-semibold gradient-text">AI/ML</span>
+                </motion.div>
+                
+                <motion.div
+                  className="absolute bottom-8 left-8 px-4 py-2 rounded-full glass border border-border/30 dark:border-border/20 backdrop-blur-xl shadow-lg"
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.5 }}
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
+                >
+                  <span className="text-sm font-semibold gradient-text">Full Stack</span>
+                </motion.div>
+                
+                {/* Decorative corner accent */}
+                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-primary/20 to-transparent rounded-bl-full" />
+                <div className="absolute bottom-0 left-0 w-20 h-20 bg-gradient-to-tr from-accent/20 to-transparent rounded-tr-full" />
               </div>
             </motion.div>
           </ScrollReveal>
