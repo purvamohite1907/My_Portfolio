@@ -52,13 +52,13 @@ const Hero = () => {
             transition={{ delay: 0.8 }}
           >
             <a
-              href="#projects"
+              href="#contact"
               className="px-8 py-3.5 rounded-lg bg-gradient-to-r from-primary to-accent text-primary-foreground font-semibold hover:opacity-90 transition-all duration-300 hover:shadow-[0_0_30px_-5px_hsl(263_70%_58%_/_0.5)]"
             >
-              View Projects
+              View Resume
             </a>
             <a
-              href="#contact"
+              href="#projects"
               className="px-8 py-3.5 rounded-lg glass border-border/50 text-foreground font-semibold hover:border-primary/50 transition-all duration-300"
             >
               Download Resume
