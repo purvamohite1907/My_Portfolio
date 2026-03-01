@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, ArrowDown } from 'lucide-react';
 import TypingEffect from './TypingEffect';
+import profileImg from '@/assets/profile.jpeg';
 
 const Hero = () => {
   return (
@@ -16,11 +17,27 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
+          {/* Profile Picture */}
+          <motion.div
+            className="mb-8"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+          >
+            <div className="w-36 h-36 md:w-44 md:h-44 mx-auto rounded-full overflow-hidden gradient-border glow-violet">
+              <img
+                src={profileImg}
+                alt="Purva Mohite"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+          </motion.div>
+
           <motion.p
             className="text-muted-foreground text-sm md:text-base uppercase tracking-[0.3em] mb-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
+            transition={{ delay: 0.3 }}
           >
             Welcome to my portfolio
           </motion.p>
