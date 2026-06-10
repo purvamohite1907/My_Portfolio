@@ -148,3 +148,5 @@ If you need to add more sections or customize further, the main components are i
 - `src/components/Experience.tsx`
 
 All these components now use `personalInfo` from the config file!
+
+author - purva 
